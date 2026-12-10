@@ -1,4 +1,4 @@
-name: Build Android APK
+﻿name: Build Android APK
 
 "on":
   workflow_dispatch:
@@ -28,15 +28,15 @@ jobs:
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           targetPlatform: Android
           androidExportType: androidPackage
-          unityVersion: auto
+          customMethod: AndroidBuildConfig.BuildAndroidApkBatch
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: SpeedLegends3D-APK
-          path: build/Android/*.apk
+          path: |
+            build/Android/*.apk
+            **/*.apk
